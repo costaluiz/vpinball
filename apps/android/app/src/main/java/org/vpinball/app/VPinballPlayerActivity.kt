@@ -47,9 +47,11 @@ class VPinballPlayerActivity : SDLActivity(), LifecycleOwner, SavedStateRegistry
             overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, android.R.anim.fade_in, android.R.anim.fade_out)
         }
 
-        onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) {
-            VPinballManager.stop()
-            finish()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) {
+                VPinballManager.stop()
+                finish()
+            }
         }
 
         val overlay = ComposeView(this)
@@ -119,6 +121,16 @@ class VPinballPlayerActivity : SDLActivity(), LifecycleOwner, SavedStateRegistry
         super.finish()
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             @Suppress("DEPRECATION") overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        }
+    }
+
+    @Deprecated("Back handling for Android 12 and older (Android TV / NVIDIA Shield on Android 11)")
+    override fun onBackPressed() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            VPinballManager.stop()
+            finish()
+        } else {
+            @Suppress("DEPRECATION") super.onBackPressed()
         }
     }
 

@@ -67,7 +67,7 @@ if [ "${SDL3_EXPECTED_SHA}" != "${SDL3_FOUND_SHA}" ]; then
       -DSDL_DISABLE_ANDROID_JAR=OFF \
       -DSDL_CAMERA=OFF \
       -DCMAKE_SYSTEM_NAME=Android \
-      -DCMAKE_SYSTEM_VERSION=33 \
+      -DCMAKE_SYSTEM_VERSION=30 \
       -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a \
       -DANDROID_NDK=${ANDROID_NDK_HOME} \
       -DCMAKE_BUILD_TYPE=${BUILD_TYPE} \
@@ -90,7 +90,7 @@ if [ "${SDL3_EXPECTED_SHA}" != "${SDL3_FOUND_SHA}" ]; then
       -DSDLIMAGE_WEBP=OFF \
       -DSDL3_DIR=../SDL/build \
       -DCMAKE_SYSTEM_NAME=Android \
-      -DCMAKE_SYSTEM_VERSION=33 \
+      -DCMAKE_SYSTEM_VERSION=30 \
       -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a \
       -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--undefined-version" \
       -DCMAKE_BUILD_TYPE=${BUILD_TYPE} \
@@ -110,7 +110,7 @@ if [ "${SDL3_EXPECTED_SHA}" != "${SDL3_FOUND_SHA}" ]; then
       -DSDLTTF_HARFBUZZ=ON \
       -DSDL3_DIR=../SDL/build \
       -DCMAKE_SYSTEM_NAME=Android \
-      -DCMAKE_SYSTEM_VERSION=33 \
+      -DCMAKE_SYSTEM_VERSION=30 \
       -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a \
       -DCMAKE_BUILD_TYPE=${BUILD_TYPE} \
       -B build
@@ -177,7 +177,7 @@ if [ "${BGFX_EXPECTED_SHA}" != "${BGFX_FOUND_SHA}" ]; then
    mv ../bgfx-${BGFX_PATCH_SHA} bgfx
    cmake -S. \
       -DCMAKE_SYSTEM_NAME=Android \
-      -DCMAKE_SYSTEM_VERSION=33 \
+      -DCMAKE_SYSTEM_VERSION=30 \
       -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a \
       -DBGFX_BUILD_EXAMPLES=OFF \
       -DBGFX_BUILD_TOOLS=OFF \
@@ -288,7 +288,7 @@ if [ "${OPENXR_EXPECTED_SHA}" != "${OPENXR_FOUND_SHA}" ]; then
    cd openxr
    cmake  \
       -DCMAKE_SYSTEM_NAME=Android \
-      -DCMAKE_SYSTEM_VERSION=33 \
+      -DCMAKE_SYSTEM_VERSION=30 \
       -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a \
       -DBUILD_TESTS=OFF \
       -DCMAKE_BUILD_TYPE=${BUILD_TYPE} \
@@ -556,7 +556,7 @@ if [ "${X264_EXPECTED_SHA}" != "${X264_FOUND_SHA}" ]; then
    elif [[ $(uname) == "Darwin" ]]; then
       X264_TOOLCHAIN=${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/darwin-x86_64
    fi
-   CC=${X264_TOOLCHAIN}/bin/aarch64-linux-android33-clang    AR=${X264_TOOLCHAIN}/bin/llvm-ar    RANLIB=${X264_TOOLCHAIN}/bin/llvm-ranlib    STRIP=${X264_TOOLCHAIN}/bin/llvm-strip    ./configure       --prefix="$(pwd)/../install"       --host=aarch64-linux-android       --enable-static       --enable-pic       --disable-cli       --disable-opencl
+   CC=${X264_TOOLCHAIN}/bin/aarch64-linux-android30-clang    AR=${X264_TOOLCHAIN}/bin/llvm-ar    RANLIB=${X264_TOOLCHAIN}/bin/llvm-ranlib    STRIP=${X264_TOOLCHAIN}/bin/llvm-strip    ./configure       --prefix="$(pwd)/../install"       --host=aarch64-linux-android       --enable-static       --enable-pic       --disable-cli       --disable-opencl
    make -j${NUM_PROCS}
    make install
    cd ..
@@ -594,11 +594,11 @@ if [ "${FFMPEG_EXPECTED_SHA}" != "${FFMPEG_FOUND_SHA}" ]; then
       --target-os=android \
       --arch=aarch64 \
       --sysroot=${TOOLCHAIN}/sysroot \
-      --cc=${TOOLCHAIN}/bin/aarch64-linux-android33-clang \
-      --cxx=${TOOLCHAIN}/bin/aarch64-linux-android33-clang++ \
-      --ld=${TOOLCHAIN}/bin/aarch64-linux-android33-clang \
+      --cc=${TOOLCHAIN}/bin/aarch64-linux-android30-clang \
+      --cxx=${TOOLCHAIN}/bin/aarch64-linux-android30-clang++ \
+      --ld=${TOOLCHAIN}/bin/aarch64-linux-android30-clang \
       --ar=${TOOLCHAIN}/bin/llvm-ar \
-      --as=${TOOLCHAIN}/bin/aarch64-linux-android33-clang \
+      --as=${TOOLCHAIN}/bin/aarch64-linux-android30-clang \
       --nm=${TOOLCHAIN}/bin/llvm-nm \
       --ranlib=${TOOLCHAIN}/bin/llvm-ranlib \
       --strip=${TOOLCHAIN}/bin/llvm-strip \
@@ -652,7 +652,7 @@ if [ "${ZLIB_EXPECTED_SHA}" != "${ZLIB_FOUND_SHA}" ]; then
       -DZLIB_BUILD_TESTING=OFF \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
       -DCMAKE_SYSTEM_NAME=Android \
-      -DCMAKE_SYSTEM_VERSION=33 \
+      -DCMAKE_SYSTEM_VERSION=30 \
       -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a \
       -DANDROID_NDK=${ANDROID_NDK_HOME} \
       -DCMAKE_BUILD_TYPE=${BUILD_TYPE} \
@@ -687,7 +687,7 @@ if [ "${OPUS_EXPECTED_SHA}" != "${OPUS_FOUND_SHA}" ]; then
    cmake \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
       -DCMAKE_SYSTEM_NAME=Android \
-      -DCMAKE_SYSTEM_VERSION=33 \
+      -DCMAKE_SYSTEM_VERSION=30 \
       -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a \
       -DANDROID_NDK=${ANDROID_NDK_HOME} \
       -DCMAKE_BUILD_TYPE=${BUILD_TYPE} \
@@ -707,7 +707,7 @@ if [ "${OPUS_EXPECTED_SHA}" != "${OPUS_FOUND_SHA}" ]; then
    cmake \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
       -DCMAKE_SYSTEM_NAME=Android \
-      -DCMAKE_SYSTEM_VERSION=33 \
+      -DCMAKE_SYSTEM_VERSION=30 \
       -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a \
       -DANDROID_NDK=${ANDROID_NDK_HOME} \
       -DCMAKE_BUILD_TYPE=${BUILD_TYPE} \
@@ -727,7 +727,7 @@ if [ "${OPUS_EXPECTED_SHA}" != "${OPUS_FOUND_SHA}" ]; then
    cmake \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
       -DCMAKE_SYSTEM_NAME=Android \
-      -DCMAKE_SYSTEM_VERSION=33 \
+      -DCMAKE_SYSTEM_VERSION=30 \
       -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a \
       -DANDROID_NDK=${ANDROID_NDK_HOME} \
       -DCMAKE_BUILD_TYPE=${BUILD_TYPE} \
@@ -771,7 +771,7 @@ if [ "${LIBMYSOFA_EXPECTED_SHA}" != "${LIBMYSOFA_FOUND_SHA}" ]; then
       -DBUILD_TESTS=OFF \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
       -DCMAKE_SYSTEM_NAME=Android \
-      -DCMAKE_SYSTEM_VERSION=33 \
+      -DCMAKE_SYSTEM_VERSION=30 \
       -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a \
       -DANDROID_NDK=${ANDROID_NDK_HOME} \
       -DCMAKE_BUILD_TYPE=${BUILD_TYPE} \
@@ -810,7 +810,7 @@ if [ "${LIBSPATIALAUDIO_EXPECTED_SHA}" != "${LIBSPATIALAUDIO_FOUND_SHA}" ]; then
       -DBUILD_TESTING=OFF \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
       -DCMAKE_SYSTEM_NAME=Android \
-      -DCMAKE_SYSTEM_VERSION=33 \
+      -DCMAKE_SYSTEM_VERSION=30 \
       -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a \
       -DANDROID_NDK=${ANDROID_NDK_HOME} \
       -DCMAKE_BUILD_TYPE=${BUILD_TYPE} \
