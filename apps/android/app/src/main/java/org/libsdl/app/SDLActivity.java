@@ -822,6 +822,19 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         return result;
     }
 
+    /**
+     * Give keyboard/gamepad focus back to the SDL surface. On Android TV (no touch mode) key and
+     * joystick events go to the focused view, so an overlay that took focus would starve SDL of
+     * controller input.
+     */
+    public static void requestSurfaceFocus() {
+        if (mSurface != null) {
+            mSurface.setFocusable(true);
+            mSurface.setFocusableInTouchMode(true);
+            mSurface.requestFocus();
+        }
+    }
+
     public static boolean dispatchingKeyEvent() {
         return mDispatchingKeyEvent;
     }

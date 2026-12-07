@@ -62,8 +62,14 @@ class VPinballPlayerActivity : SDLActivity(), LifecycleOwner, SavedStateRegistry
                 model.activeTable?.let { table -> VPinballTheme { LoadingScreen(table, model.hudProgress, model.hudStatus) } }
             }
         }
+        // The loading overlay is display-only: never let it take focus, or game controllers and
+        // keyboards stop reaching SDL on Android TV (NVIDIA Shield), where there is no touch mode.
+        overlay.isFocusable = false
+        overlay.isFocusableInTouchMode = false
+        overlay.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
         addContentView(overlay, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         loadingOverlay = overlay
+        SDLActivity.requestSurfaceFocus()
 
         CoroutineScope(Dispatchers.IO).launch {
             delay(2000)
@@ -77,6 +83,7 @@ class VPinballPlayerActivity : SDLActivity(), LifecycleOwner, SavedStateRegistry
             overlay.disposeComposition()
         }
         loadingOverlay = null
+        SDLActivity.requestSurfaceFocus()
     }
 
     override fun onStart() {
@@ -108,6 +115,7 @@ class VPinballPlayerActivity : SDLActivity(), LifecycleOwner, SavedStateRegistry
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
             setWindowStyle(true)
+            SDLActivity.requestSurfaceFocus()
         }
     }
 
