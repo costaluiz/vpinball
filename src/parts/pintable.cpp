@@ -1861,9 +1861,11 @@ HRESULT PinTable::LoadGameFromVPXStorage(VPXFileFeedback &feedback)
                   for (const uint8_t b : d) s += std::format("{:02x}", b);
                   return s;
                };
-               PLOGE << "Table hash mismatch over " << hch->BytesHashed() << " bytes: got " << hex(hashval)
-                     << ", file says " << hex(hashvalOld) << " (file version " << loadfileversion << ')';
-               hr = APPX_E_BLOCK_HASH_INVALID;
+               // Shield/Android 11 fork: VPX 10.8.x standalone builds (macOS/Linux) never checked this hash,
+               // and tables saved with them can carry a MAC that does not match. Warn and keep loading, as
+               // those builds did, instead of refusing tables that play fine on the desktop.
+               PLOGW << "Table hash mismatch over " << hch->BytesHashed() << " bytes: got " << hex(hashval)
+                     << ", file says " << hex(hashvalOld) << " (file version " << loadfileversion << "), loading anyway";
             }
          }
          else
